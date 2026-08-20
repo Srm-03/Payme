@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click to Pay</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; padding: 24px; font-family: Arial, sans-serif;
+    background: #111; color: #fff;
+  }
+  .card {
+    width: min(430px, 100%); background: #1c1c1c; border-radius: 22px;
+    padding: 28px 22px; text-align: center; box-shadow: 0 12px 40px #0008;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  .sub { color: #aaa; margin: 0 0 20px; }
+  img { width: min(330px, 90vw); height: auto; background: white;
+         padding: 10px; border-radius: 12px; }
+  .upi { margin: 16px 0; color: #bbb; font-size: 15px; }
+  .pay {
+    display: inline-block; width: 100%; padding: 15px 18px; border-radius: 12px;
+    background: #fff; color: #111; text-decoration: none; font-weight: 700;
+    font-size: 17px; margin-top: 4px;
+  }
+  .note { color: #888; font-size: 12px; margin-top: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Click to Pay</h1>
+    <p class="sub">Scan the QR code or tap the button below.</p>
+    <img src="qr.png" alt="UPI payment QR code">
+    <div class="upi">UPI ID: 9938184918@ybl</div>
+    <a class="pay" href="upi://pay?pa=9938184918@ybl&pn=Payee">Pay Now</a>
+    <div class="note">The Pay Now button works on devices with a UPI app installed. You can also scan the QR code with any supported UPI app.</div>
+  </main>
+</body>
+</html>
