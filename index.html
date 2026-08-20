@@ -7,28 +7,28 @@
 <style>
   * { box-sizing: border-box; }
 
-  html, body {
-    height: 100%;
-  }
+  html, body { height: 100%; }
 
   body {
     margin: 0;
     min-height: 100vh;
-    min-height: 100dvh;           /* real visible height on mobile browsers */
+    min-height: 100dvh;
     display: flex;
-    align-items: flex-start;      /* don't force vertical centering — that's what was clipping the card off-screen */
+    align-items: flex-start;
     justify-content: center;
     padding: 24px 16px;
     padding-top: max(24px, env(safe-area-inset-top));
     padding-bottom: max(24px, env(safe-area-inset-bottom));
-    font-family: Arial, sans-serif;
-    background: #111;
+    font-family: 'Segoe UI', Arial, sans-serif;
     color: #fff;
-    overflow-y: auto;             /* let the page scroll instead of clipping */
+    overflow-y: auto;
     -webkit-text-size-adjust: 100%;
+    background:
+      radial-gradient(circle at 15% 10%, #ff3b3b33, transparent 45%),
+      radial-gradient(circle at 85% 90%, #2b6bff44, transparent 50%),
+      #0a0a12;
   }
 
-  /* On taller screens, nudge it back toward center for a nicer look */
   @media (min-height: 700px) {
     body { align-items: center; }
   }
@@ -36,71 +36,157 @@
   .card {
     width: 100%;
     max-width: 400px;
-    background: #1c1c1c;
-    border-radius: 22px;
-    padding: clamp(18px, 5vw, 28px) clamp(16px, 5vw, 22px);
-    text-align: center;
-    box-shadow: 0 12px 40px #0008;
     margin: auto 0;
+    position: relative;
+    background: linear-gradient(180deg, #14141f 0%, #0e0e17 100%);
+    border-radius: 24px;
+    padding: clamp(20px, 5.5vw, 30px) clamp(18px, 5vw, 24px);
+    text-align: center;
+    box-shadow:
+      0 0 0 1px #ffffff0d,
+      0 20px 50px -10px #ff2d5540,
+      0 20px 50px -10px #2b6bff33;
+    overflow: hidden;
+  }
+
+  /* red-to-blue accent bar on top of the card */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff2d55, #7a3bff, #2b6bff);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg, #ff2d5522, #2b6bff22);
+    border: 1px solid #ffffff1a;
+    color: #cfd6ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ff2d55;
+    box-shadow: 0 0 8px 2px #ff2d5599;
   }
 
   h1 {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     font-size: clamp(22px, 6vw, 28px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #ff5470, #7a8dff, #4ea1ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .sub {
-    color: #aaa;
+    color: #9aa0b4;
     margin: 0 0 20px;
-    font-size: clamp(14px, 3.6vw, 16px);
+    font-size: clamp(14px, 3.6vw, 15px);
+  }
+
+  .qr-wrap {
+    position: relative;
+    width: min(260px, 78vw);
+    margin: 0 auto;
+    padding: 14px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 30px -8px #00000080;
+  }
+
+  .qr-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(135deg, #ff2d55, #2b6bff);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
   }
 
   img {
-    width: min(280px, 80vw);
-    max-width: 100%;
+    width: 100%;
     height: auto;
-    background: white;
-    padding: 10px;
-    border-radius: 12px;
     display: block;
-    margin: 0 auto;
+    border-radius: 8px;
   }
 
   .upi {
-    margin: 16px 0;
-    color: #bbb;
-    font-size: clamp(13px, 3.6vw, 15px);
-    word-break: break-all;        /* keeps long UPI IDs from overflowing the card */
+    margin: 18px 0 6px;
+    color: #b9bfd6;
+    font-size: clamp(13px, 3.6vw, 14px);
+    word-break: break-all;
+    background: #ffffff0a;
+    border: 1px solid #ffffff14;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .upi span {
+    color: #6f9bff;
+    font-weight: 700;
   }
 
   .pay {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
     padding: 15px 18px;
-    border-radius: 12px;
-    background: #fff;
-    color: #111;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #ff2d55, #7a3bff, #2b6bff);
+    background-size: 200% 100%;
+    color: #fff;
     text-decoration: none;
     font-weight: 700;
     font-size: clamp(15px, 4vw, 17px);
-    margin-top: 4px;
+    margin-top: 16px;
+    box-shadow: 0 8px 24px -6px #ff2d5566, 0 8px 24px -6px #2b6bff55;
+    transition: background-position 0.35s ease, transform 0.15s ease;
   }
 
+  .pay:hover { background-position: 100% 0; }
+  .pay:active { transform: scale(0.98); }
+
   .note {
-    color: #888;
+    color: #6c7288;
     font-size: 12px;
-    margin-top: 15px;
+    margin-top: 16px;
     line-height: 1.5;
   }
 </style>
 </head>
 <body>
   <main class="card">
+    <span class="badge"><span class="dot"></span>SECURE UPI PAYMENT</span>
     <h1>Click to Pay</h1>
     <p class="sub">Scan the QR code or tap the button below.</p>
-    <img src="qr.png" alt="UPI payment QR code">
-    <div class="upi">UPI ID: 9938184918@ybl</div>
-    <a class="pay" href="upi://pay?pa=9938184918@ybl&pn=Payee">Pay Now</a>
+
+    <div class="qr-wrap">
+      <img src="qr.png" alt="UPI payment QR code">
+    </div>
+
+    <div class="upi">UPI ID: <span>9938184918@ybl</span></div>
+
+    <a class="pay" href="upi://pay?pa=9938184918@ybl&pn=Payee">
+      Pay Now
+    </a>
+
     <div class="note">The Pay Now button works on devices with a UPI app installed. You can also scan the QR code with any supported UPI app.</div>
   </main>
 </body>
